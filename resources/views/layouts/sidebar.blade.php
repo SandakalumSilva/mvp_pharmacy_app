@@ -1,0 +1,87 @@
+ <!-- Sidebar -->
+ <aside id="sidebar"
+     class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-slate-800 bg-[#00008B] transition-transform duration-200 lg:translate-x-0">
+     <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
+         <div
+             class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-950/30">
+             <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" stroke="currentColor" stroke-width="1.8">
+                 <path d="M4.5 8.5 8.5 4.5h7l4 4v7l-4 4h-7l-4-4z" />
+                 <path d="M12 7v10M7 12h10" stroke-linecap="round" />
+             </svg>
+         </div>
+         <div>
+             <p class="text-lg font-bold tracking-tight text-white">PharmaCare</p>
+             <p class="text-xs font-medium text-slate-400">PHARMACY MANAGEMENT</p>
+         </div>
+         <button class="ml-auto rounded-lg p-2 text-slate-400 hover:bg-slate-100 lg:hidden"
+             onclick="toggleSidebar(false)" aria-label="Close menu">✕</button>
+     </div>
+
+     <div class="px-4 pt-5">
+         <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">Workspace</p>
+         <nav class="space-y-1" aria-label="Main navigation">
+             <a href="#dashboard"
+                 class="nav-link active flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">▦</span>Dashboard</a>
+             <a href="#branches"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">⌂</span>Branch
+                 Management</a>
+             <a href="#products"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">▤</span>Medicines
+                 & Products</a>
+             <a href="#suppliers"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">♧</span>Suppliers</a>
+             <a href="#purchases"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">⇩</span>Purchases</a>
+             <a href="#inventory"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">▥</span>Inventory</a>
+             <a href="#sales"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">▣</span>POS
+                 / Sales</a>
+             <a href="#customers"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">♙</span>Customers</a>
+             <a href="#transfers"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">⇄</span>Stock
+                 Transfers</a>
+             <a href="#returns"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">↶</span>Returns</a>
+         </nav>
+     </div>
+
+     <div class="mt-6 px-4">
+         <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">Management</p>
+         <nav class="space-y-1">
+             <a href="#reports"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">▧</span>Reports
+                 & Analytics</a>
+             <a href="#users"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
+                 onclick="setActive(this)"><span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">⚙</span>Users
+                 & Permissions</a>
+         </nav>
+     </div>
+
+    
+ </aside>

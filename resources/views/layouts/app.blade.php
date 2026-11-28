@@ -1,36 +1,137 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="en">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#00008B" />
+    <title>PharmaCare — Pharmacy Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af'
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 8px 30px rgba(15, 23, 42, .05)'
+                    }
+                }
+            }
+        }
+    </script>
+    @vite('resources/css/dashboard.css')
+    @yield('style')
+    <style>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    </style>
+</head>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+<body class="bg-slate-50 text-[#111827] antialiased">
+    <div class="min-h-screen">
+        <!-- Mobile overlay -->
+        <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-slate-950/40 lg:hidden"
+            onclick="toggleSidebar(false)"></div>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+        @include('layouts.sidebar')
+
+        <!-- Main content -->
+        <main class="min-h-screen lg:pl-72">
+            <!-- Top bar -->
+            <header
+                class="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-xl sm:px-7 lg:px-9">
+                <div class="flex items-center gap-3">
+                    <button class="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 lg:hidden"
+                        onclick="toggleSidebar(true)" aria-label="Open menu">☰</button>
+                    <div>
+                        <p class="text-xs font-medium text-slate-400">Workspace / <span
+                                class="text-slate-600">Overview</span></p>
+                        <h1 class="mt-0.5 text-lg font-bold tracking-tight text-slate-900">Dashboard</h1>
                     </div>
-                </header>
-            @endisset
+                </div>
+                <div class="relative flex items-center gap-2 sm:gap-4">
+                    <button type="button" id="profileDropdownBtn"
+                        class="flex items-center gap-2 rounded-xl p-1.5 pr-2 hover:bg-slate-50">
+                        <div
+                            class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">
+                            AD
+                        </div>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
-        </div>
-    </body>
+                        <div class="hidden text-left sm:block">
+                            <p class="text-xs font-semibold text-slate-800">Admin User</p>
+                            <p class="text-[10px] text-slate-400">Administrator</p>
+                        </div>
+
+                        <span id="dropdownArrow" class="hidden text-xs text-slate-400 transition-transform sm:block">
+                            ⌄
+                        </span>
+                    </button>
+
+                    <!-- Dropdown -->
+                    <div id="profileDropdown"
+                        class="absolute right-0 top-full z-50 mt-2 hidden w-52 overflow-hidden rounded-xl border border-slate-100 bg-white shadow-lg">
+                        <div class="border-b border-slate-100 px-4 py-3">
+                            <p class="text-sm font-semibold text-slate-800">Admin User</p>
+                            <p class="text-xs text-slate-400">admin@example.com</p>
+                        </div>
+
+                        <div class="p-2">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+
+                                <button type="submit"
+                                    class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6A2.25 2.25 0 005.25 5.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M18 15l3-3m0 0l-3-3m3 3H9" />
+                                    </svg>
+
+                                    Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="mx-auto max-w-[1600px] space-y-6 p-4 sm:p-7 lg:p-9">
+                @yield('content')
+
+                @include('layouts.footer')
+            </div>
+
+        </main>
+
+
+
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Notyf -->
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <!-- NProgress -->
+    <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <!-- Select2 -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+    <script>
+        var notyf = new Notyf({
+            duration: 5000
+        });
+    </script>
+    @vite('resources/js/dashboard.js')
+    @yield('script')
+</body>
+
 </html>
