@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BranchController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,13 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::prefix('branch')->middleware(['auth'])->controller(BranchController::class)->group(
+    function(){
+        Route::get('/','getAllBranch')->name('branch.all');
+        Route::post('/add','addBranch')->name('branch.add');
+    }
+);
 
 
 

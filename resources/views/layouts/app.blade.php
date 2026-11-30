@@ -29,6 +29,8 @@
     </script>
     @vite('resources/css/dashboard.css')
     @yield('style')
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <style>
 
     </style>
