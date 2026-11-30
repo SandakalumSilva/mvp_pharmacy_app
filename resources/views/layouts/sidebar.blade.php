@@ -20,15 +20,30 @@
      <div class="px-4 pt-5">
          <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">Workspace</p>
          <nav class="space-y-1" aria-label="Main navigation">
-             <a href="#dashboard"
-                 class="nav-link active flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600"
-                 onclick="setActive(this)"><span
-                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">▦</span>Dashboard</a>
-             <a href="#branches"
-                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
-                 onclick="setActive(this)"><span
-                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">⌂</span>Branch
-                 Management</a>
+             <a href="{{ route('dashboard') }}"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
+    {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+
+                 <span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
+    {{ request()->routeIs('dashboard') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                     ▦
+                 </span>
+
+                 Dashboard
+             </a>
+             <a href="{{ route('branch.all') }}"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
+    {{ request()->routeIs('branch.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+
+                 <span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
+    {{ request()->routeIs('branch.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                     ⌂
+                 </span>
+
+                 Branch Management
+             </a>
              <a href="#products"
                  class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
                  onclick="setActive(this)"><span
@@ -83,5 +98,5 @@
          </nav>
      </div>
 
-    
+
  </aside>
