@@ -22,6 +22,9 @@ Route::prefix('branch')->middleware(['auth'])->controller(BranchController::clas
     function(){
         Route::get('/','getAllBranch')->name('branch.all');
         Route::post('/add','addBranch')->name('branch.add');
+        Route::get('/edit/{branch}', 'editBranch')->name('branch.edit');
+        Route::put('/update/{branch}','updateBranch')->name('branch.update');
+        Route::get('/delete/{branch}','deleteBranch')->name('branch.delete');
     }
 );
 

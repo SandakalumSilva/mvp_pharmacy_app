@@ -29,7 +29,7 @@ class AddBranchRequest extends FormRequest
             'email' => ['nullable', 'email'],
             'address' => ['nullable', 'string'],
             'city' => ['nullable', 'string', 'max:100'],
-            'is_active' => ['required', 'boolean'],
+            'is_active' => ['nullable', 'boolean'],
         ];
     }
 }
