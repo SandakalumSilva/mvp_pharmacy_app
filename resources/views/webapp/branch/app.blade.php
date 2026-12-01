@@ -40,8 +40,7 @@
 
             {{-- Responsive Table --}}
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-
+                <table class="min-w-full divide-y divide-gray-200" id="branchesTable" data-url="{{ route('branch.all') }}">
                     <thead class="bg-gray-50">
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -63,144 +62,6 @@
                     </thead>
 
                     <tbody class="divide-y divide-gray-100 bg-white">
-
-                        {{-- Dummy Row 1 --}}
-                        <tr class="hover:bg-gray-50 transition">
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500">01</td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span class="text-sm font-semibold text-gray-900">Main Branch</span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">Colombo</td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
-                                    Active
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <div class="flex justify-end gap-2">
-                                    <a href="#" class="rounded-lg p-2 text-blue-600 hover:bg-blue-50" title="Edit">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="m16.862 4.487 2.651 2.651M7.5 20.25H3.75V16.5L16.862 3.388a1.875 1.875 0 0 1 2.651 2.651L7.5 20.25Z" />
-                                        </svg>
-                                    </a>
-                                    <button type="button" class="rounded-lg p-2 text-red-600 hover:bg-red-50"
-                                        title="Delete">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M6 7h12m-10 0 .5 13h7L16 7M9 7V4h6v3" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        {{-- Dummy Row 2 --}}
-                        <tr class="hover:bg-gray-50 transition">
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500">02</td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span class="text-sm font-semibold text-gray-900">City Branch</span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">Kandy</td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
-                                    Active
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <div class="flex justify-end gap-2">
-                                    <a href="#" class="rounded-lg p-2 text-blue-600 hover:bg-blue-50" title="Edit">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="m16.862 4.487 2.651 2.651M7.5 20.25H3.75V16.5L16.862 3.388a1.875 1.875 0 0 1 2.651 2.651L7.5 20.25Z" />
-                                        </svg>
-                                    </a>
-                                    <button type="button" class="rounded-lg p-2 text-red-600 hover:bg-red-50"
-                                        title="Delete">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M6 7h12m-10 0 .5 13h7L16 7M9 7V4h6v3" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        {{-- Dummy Row 3 --}}
-                        <tr class="hover:bg-gray-50 transition">
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500">03</td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span class="text-sm font-semibold text-gray-900">North Branch</span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">Jaffna</td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">
-                                    Inactive
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <div class="flex justify-end gap-2">
-                                    <a href="#" class="rounded-lg p-2 text-blue-600 hover:bg-blue-50" title="Edit">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="m16.862 4.487 2.651 2.651M7.5 20.25H3.75V16.5L16.862 3.388a1.875 1.875 0 0 1 2.651 2.651L7.5 20.25Z" />
-                                        </svg>
-                                    </a>
-                                    <button type="button" class="rounded-lg p-2 text-red-600 hover:bg-red-50"
-                                        title="Delete">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M6 7h12m-10 0 .5 13h7L16 7M9 7V4h6v3" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        {{-- Dummy Row 4 --}}
-                        <tr class="hover:bg-gray-50 transition">
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-500">04</td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span class="text-sm font-semibold text-gray-900">South Branch</span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">Galle</td>
-                            <td class="whitespace-nowrap px-6 py-4">
-                                <span
-                                    class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
-                                    Active
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-6 py-4 text-right">
-                                <div class="flex justify-end gap-2">
-                                    <a href="#" class="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
-                                        title="Edit">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="m16.862 4.487 2.651 2.651M7.5 20.25H3.75V16.5L16.862 3.388a1.875 1.875 0 0 1 2.651 2.651L7.5 20.25Z" />
-                                        </svg>
-                                    </a>
-                                    <button type="button" class="rounded-lg p-2 text-red-600 hover:bg-red-50"
-                                        title="Delete">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M6 7h12m-10 0 .5 13h7L16 7M9 7V4h6v3" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
                     </tbody>
                 </table>
             </div>
@@ -208,25 +69,9 @@
             {{-- Table Footer --}}
             <div
                 class="flex flex-col gap-3 border-t border-gray-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-sm text-gray-500">
-                    Showing <span class="font-medium text-gray-900">1</span> to
-                    <span class="font-medium text-gray-900">4</span> of
-                    <span class="font-medium text-gray-900">4</span> branches
-                </p>
 
-                <div class="flex items-center gap-2">
-                    <button type="button" disabled
-                        class="rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-400">
-                        Previous
-                    </button>
-                    <button type="button" class="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white">
-                        1
-                    </button>
-                    <button type="button" disabled
-                        class="rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-400">
-                        Next
-                    </button>
-                </div>
+
+
             </div>
 
         </div>
@@ -252,7 +97,8 @@
                 </div>
 
                 {{-- Modal Form --}}
-                <form action="{{ route('branch.add') }}" method="POST" id="branchForm">
+                <form action="{{ route('branch.add') }}" data-add-url="{{ route('branch.add') }}" method="POST"
+                    id="branchForm">
                     @csrf
 
                     <div class="grid grid-cols-1 gap-5 px-6 py-6 sm:grid-cols-2">
@@ -272,8 +118,7 @@
                             <label for="code" class="mb-2 block text-sm font-medium text-gray-700">
                                 Branch Code <span class="text-red-500">*</span>
                             </label>
-                            <input type="text" name="code" id="code" placeholder="Example: BR-001"
-                                maxlength="20"
+                            <input type="text" name="code" id="code" placeholder="Example: BR-001" maxlength="20"
                                 class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
                         </div>
 
@@ -301,8 +146,7 @@
                             <label for="city" class="mb-2 block text-sm font-medium text-gray-700">
                                 City
                             </label>
-                            <input type="text" name="city" id="city" placeholder="Enter city"
-                                maxlength="100"
+                            <input type="text" name="city" id="city" placeholder="Enter city" maxlength="100"
                                 class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
                         </div>
 
@@ -339,9 +183,9 @@
                             Cancel
                         </button>
 
-                        <button type="submit"
+                        <button type="submit" id="saveBranchBtn"
                             class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
-                            Save Branch
+                            Add New Branch
                         </button>
                     </div>
                 </form>
