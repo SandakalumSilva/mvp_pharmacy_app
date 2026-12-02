@@ -2,11 +2,12 @@
 
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('auth/login');
-});
+})->middleware('guest');
 
 Route::get('/dashboard', function () {
     return view('app/dashboard');
@@ -25,6 +26,16 @@ Route::prefix('branch')->middleware(['auth'])->controller(BranchController::clas
         Route::get('/edit/{branch}', 'editBranch')->name('branch.edit');
         Route::put('/update/{branch}','updateBranch')->name('branch.update');
         Route::get('/delete/{branch}','deleteBranch')->name('branch.delete');
+    }
+);
+
+Route::prefix('role')->middleware((['auth']))->controller(RoleController::class)->group(
+    function(){
+        Route::get('/','getAllRole')->name('role.all');
+        Route::post('/add','addRole')->name('role.add');
+        Route::get('/edit/{role}','roleEdit')->name('role.edit');
+        Route::put('/update/{role}','roleUpdate')->name('role.update');
+        Route::get('/delete/{role}','deleteRole')->name('role.delete');
     }
 );
 

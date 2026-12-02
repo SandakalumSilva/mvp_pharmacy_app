@@ -10,6 +10,7 @@ export default defineConfig({
                 "resources/js/app.js",
                 "resources/js/dashboard.js",
                 "resources/js/branch.js",
+                "resources/js/user.js",
             ],
             refresh: true,
         }),
