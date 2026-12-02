@@ -24,7 +24,7 @@ $(document).ready(function () {
 
         // Restore modal heading
         $("#branchModal h2").text("Add New Branch");
-        
+
 
         $("#branchModal p").first().text("Enter the branch information below.");
 
