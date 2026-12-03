@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\BranchController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -36,6 +39,25 @@ Route::prefix('role')->middleware((['auth']))->controller(RoleController::class)
         Route::get('/edit/{role}','roleEdit')->name('role.edit');
         Route::put('/update/{role}','roleUpdate')->name('role.update');
         Route::get('/delete/{role}','deleteRole')->name('role.delete');
+    }
+);
+
+Route::prefix('user')->middleware(['auth'])->controller(UserController::class)->group(
+    function(){
+        Route::get('/','getAllUsers')->name('user.all');
+    }
+);
+
+Route::prefix('medicine')->middleware(['auth'])->controller(MedicineController::class)->group(
+    function(){
+        Route::get('/','getAllMedicine')->name('medicine.all');
+    }
+);
+
+Route::prefix('category')->middleware(['auth'])->controller(CategoryController::class)->group(
+    function(){
+        Route::get('/','categoryAll')->name('category.all');
+        Route::post('/add','categoryAdd')->name('category.add');
     }
 );
 

@@ -44,11 +44,46 @@
 
                  Branch Management
              </a>
-             <a href="#products"
-                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
-                 onclick="setActive(this)"><span
-                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">▤</span>Medicines
-                 & Products</a>
+             {{-- Medicines & Products Dropdown --}}
+<details class="group"
+    {{ request()->routeIs('medicine.*', 'category.*') ? 'open' : '' }}>
+
+    <summary
+        class="nav-link flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-2.5 text-sm
+        {{ request()->routeIs('medicine.*', 'category.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+
+        <span class="flex items-center gap-3">
+            <span
+                class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
+                {{ request()->routeIs('medicine.*', 'category.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                ▤
+            </span>
+
+            Medicines & Products
+        </span>
+
+        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-open:rotate-180"></i>
+    </summary>
+
+    {{-- Submenu --}}
+    <div class="ml-7 mt-2 space-y-1 border-l border-blue-800 pl-4">
+
+        {{-- Categories --}}
+        <a href="{{ route('category.all') }}"
+            class="block rounded-lg px-3 py-2 text-sm
+            {{ request()->routeIs('category.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-400 hover:bg-blue-900 hover:text-white' }}">
+            Categories
+        </a>
+
+        {{-- Products --}}
+        <a href="{{ route('medicine.all') }}"
+            class="block rounded-lg px-3 py-2 text-sm
+            {{ request()->routeIs('medicine.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-400 hover:bg-blue-900 hover:text-white' }}">
+            Products
+        </a>
+
+    </div>
+</details>
              <a href="#suppliers"
                  class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
                  onclick="setActive(this)"><span
@@ -92,11 +127,23 @@
                  & Analytics</a>
              <a href="{{ route('role.all') }}"
                  class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
-    {{ request()->routeIs('role.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+                {{ request()->routeIs('role.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
 
                  <span
                      class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
-        {{ request()->routeIs('role.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                {{ request()->routeIs('role.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                     ⚙
+                 </span>
+
+                 Role
+             </a>
+             <a href="{{ route('user.all') }}"
+                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
+                {{ request()->routeIs('user.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+
+                 <span
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
+                {{ request()->routeIs('user.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
                      ⚙
                  </span>
 
@@ -104,6 +151,8 @@
              </a>
          </nav>
      </div>
+
+
 
 
  </aside>
