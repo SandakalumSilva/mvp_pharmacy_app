@@ -125,5 +125,5 @@
 @endsection
 
 @section('script')
-    @vite('resources/js/user.js')
+    @vite('resources/js/role.js')
 @endsection
