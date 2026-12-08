@@ -45,6 +45,7 @@ Route::prefix('role')->middleware((['auth']))->controller(RoleController::class)
 Route::prefix('user')->middleware(['auth'])->controller(UserController::class)->group(
     function(){
         Route::get('/','getAllUsers')->name('user.all');
+        Route::post('/add','addUser')->name('user.add');
     }
 );
 
