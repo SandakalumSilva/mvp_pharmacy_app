@@ -35,9 +35,9 @@ class BranchController extends Controller
     public function deleteBranch(Branch $branch){
         $branch->delete();
 
-    return response()->json([
-        'status' => true,
-        'message' => 'Branch deleted successfully!',
-    ]);
+        return response()->json([
+            'status' => true,
+            'message' => 'Branch deleted successfully!',
+        ]);
     }
 }
