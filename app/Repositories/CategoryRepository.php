@@ -60,4 +60,17 @@ class CategoryRepository implements CategoryInterface{
                 'message' => "category created successfully."
             ],200);
         }
+
+        public function categoryUpdate($request,$category){
+                $category->update([
+                    'name' => $request->name,
+                    'description' => $request->description,
+                    'is_active' => $request->is_active
+                ]);
+
+                return response()->json([
+                'category' => $category->fresh(),
+                'message' => "category updated successfully."
+            ],200);
+        }
 }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
@@ -59,9 +60,22 @@ Route::prefix('category')->middleware(['auth'])->controller(CategoryController::
     function(){
         Route::get('/','categoryAll')->name('category.all');
         Route::post('/add','categoryAdd')->name('category.add');
+        Route::get('/edit/{category}','categoryEdit')->name('category.edit');
+        Route::put('/update/{category}','categoryUpdate')->name('category.update');
+        Route::get('/delete/{category}','categoryDelete')->name('category.delete');
     }
 );
 
+
+// Route::prefix('product')->middleware(['auth'])->controler(ProductController::class)->group(
+//     function(){
+//         Route::get('/','productAll')->name('product.all');
+//         Route::post('/add','productAdd')->name('product.add');
+//         Route::get('/edit/{product}','productEdit')->name('product.edit');
+//         Route::put('/update/{product}','productUpdate')->name('product.update');
+//         Route::get('/delete/{product}','productDelete')->name('product.delete');
+//     }
+// );
 
 
 
