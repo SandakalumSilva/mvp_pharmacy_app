@@ -20,6 +20,10 @@ $(document).ready(function () {
                 name: "name",
             },
             {
+                data: "permissions",
+                name: "permissions",
+            },
+            {
                 data: "action",
                 name: "action",
                 orderable: false,
@@ -43,11 +47,23 @@ $(document).ready(function () {
         $("#roleModal").addClass("hidden").removeClass("flex");
     });
 
+    // Select / Deselect all permissions
+    $("#selectAllPermissions").on("click", function () {
+        const checkboxes = $(".permission-checkbox");
+
+        const allChecked =
+            checkboxes.length > 0 &&
+            checkboxes.filter(":checked").length === checkboxes.length;
+
+        checkboxes.prop("checked", !allChecked);
+
+        $(".select-module-permissions").prop("checked", !allChecked);
+
+        $(this).text(allChecked ? "Select All" : "Deselect All");
+    });
+
     $("#roleForm").on("submit", function (e) {
         e.preventDefault();
-
-        // Clear previous validation errors
-        $(".role_name_error").text("");
 
         let form = $(this);
         let url = form.attr("action");
@@ -57,7 +73,18 @@ $(document).ready(function () {
 
         let button = $("#saveRoleBtn");
 
-        button.prop("disabled", true).text("Saving...");
+        // Clear previous validation errors
+        $(".role_name_error").text("");
+        $(".permissions_error").text("");
+
+        // Clear permission checkbox errors if any
+        $(".permission-error").removeClass("text-red-500");
+
+        // Disable button
+        button.prop("disabled", true);
+
+        $(".save-text").addClass("hidden");
+        $(".save-loading").removeClass("hidden");
 
         $.ajax({
             url: url,
@@ -72,17 +99,28 @@ $(document).ready(function () {
                 form[0].reset();
 
                 // Clear validation errors
-                $(".role_name_error").text("");
+                $(".role_name_error, .permissions_error").text("");
 
+                // Reset module select-all checkboxes
+                $(".select-module-permissions").prop("checked", false);
+
+                // Reset global select-all button
+                $("#selectAllPermissions").text("Select All");
+
+                // Reset form action to Add URL
                 form.attr("action", form.data("add-url"));
-                 $("#saveRoleBtn").text("Save Role");
-                 $("#roleModal h2").text("Add New Role");
-                 $("#roleModal p").first().text("Enter the role name below.");
+
+                // Reset modal title
+                $("#roleModal h2").text("Add New Role");
+
+                $("#roleModal p")
+                    .first()
+                    .text("Create a role and assign permissions.");
 
                 // Show success notification
                 notyf.success(response.message);
 
-                // Refresh Role DataTable (if initialized)
+                // Refresh Role DataTable
                 allRoleTable.ajax.reload(null, false);
             },
 
@@ -93,18 +131,27 @@ $(document).ready(function () {
                     let errorMessages = [];
 
                     $.each(errors, function (key, value) {
-                        // Display error below the input
-                        $("." + key + "_error").text(value[0]);
+                        // Role name validation
+                        if (key === "name") {
+                            $(".role_name_error").text(value[0]);
+                        }
 
-                        // Collect validation messages
+                        // Permission validation
+                        else if (
+                            key === "permissions" ||
+                            key.startsWith("permissions.")
+                        ) {
+                            $(".permissions_error").text(value[0]);
+                        }
+
                         errorMessages.push(value[0]);
                     });
 
-                    // Show notifications one by one
+                    // Show validation notifications
                     errorMessages.forEach(function (message, index) {
                         setTimeout(function () {
                             notyf.error(message);
-                        }, index * 1500);
+                        }, index * 1000);
                     });
                 } else {
                     notyf.error(
@@ -115,7 +162,10 @@ $(document).ready(function () {
             },
 
             complete: function () {
-                button.prop("disabled", false).text("Save Role");
+                button.prop("disabled", false);
+
+                $(".save-text").removeClass("hidden");
+                $(".save-loading").addClass("hidden");
             },
         });
     });
@@ -131,24 +181,24 @@ $(document).ready(function () {
             url: "/role/edit/" + id,
 
             success: function (response) {
-                // Change modal heading
-                $("#roleModal h2").text("Update Role");
-
-                $("#roleModal p")
-                    .first()
-                    .text("Update the role information below.");
-
-                // Change submit button text
-                $("#saveRoleBtn").text("Update Role");
-
-                // Populate form field
+                // Set role name
                 $("#role_name").val(response.name);
 
-                // Change form action to update route
-                $("#roleForm").attr("action", "/role/update/" + id);
+                // Reset all permission checkboxes
+                $(".permission-checkbox").prop("checked", false);
 
-                // Clear validation errors
-                $(".role_name_error").text("");
+                // Select existing permissions
+                response.permissions.forEach(function (permission) {
+                    $('.permission-checkbox[value="' + permission + '"]').prop(
+                        "checked",
+                        true,
+                    );
+                });
+
+                // Set update URL
+                $("#roleForm").attr("action", "/role/update/" + response.id);
+
+                $("#roleForm").attr("data-mode", "edit");
 
                 // Open modal
                 $("#roleModal").removeClass("hidden").addClass("flex");

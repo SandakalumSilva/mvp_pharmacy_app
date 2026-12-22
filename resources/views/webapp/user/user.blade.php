@@ -37,14 +37,17 @@
 
             {{-- Responsive Table --}}
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200" id="roleTable" data-url="{{ route('role.all') }}">
+                <table class="min-w-full divide-y divide-gray-200" id="userTable" data-url="{{ route('user.all') }}">
                     <thead class="bg-gray-50">
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
                                 #
                             </th>
                             <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
-                                Role Name
+                                User Name
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
+                                Branches
                             </th>
                             <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">
                                 Action

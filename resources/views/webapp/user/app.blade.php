@@ -46,6 +46,9 @@
                             <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
                                 Role Name
                             </th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
+                                Permissions
+                            </th>
                             <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">
                                 Action
                             </th>
@@ -68,16 +71,21 @@
         </div>
 
 
+
         <div id="roleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/50 p-4">
 
-            <div class="w-full max-w-lg overflow-hidden rounded-xl bg-white shadow-xl">
+            <div class="w-full max-w-3xl overflow-hidden rounded-xl bg-white shadow-xl">
 
                 {{-- Modal Header --}}
                 <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+
                     <div>
-                        <h2 class="text-lg font-bold text-gray-900">Add New Role</h2>
+                        <h2 class="text-lg font-bold text-gray-900" id="roleModalTitle">
+                            Add New Role
+                        </h2>
+
                         <p class="mt-1 text-sm text-gray-500">
-                            Enter the role name below.
+                            Create a role and assign permissions.
                         </p>
                     </div>
 
@@ -85,22 +93,84 @@
                         class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700">
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
+
                 </div>
 
                 {{-- Modal Form --}}
-                <form action="{{ route('role.add') }}" method="POST" id="roleForm" data-add-url="{{ route('role.add') }}">
+                <form id="roleForm" action="{{ route('role.add') }}" method="POST" data-add-url="{{ route('role.add') }}">
                     @csrf
 
-                    <div class="px-6 py-6">
-                        <label for="role_name" class="mb-2 block text-sm font-medium text-gray-700">
-                            Role Name <span class="text-red-500">*</span>
-                        </label>
+                    <div class="max-h-[65vh] space-y-5 overflow-y-auto px-6 py-6">
 
-                        <input type="text" name="name" id="role_name" placeholder="Example: Branch Manager"
-                            maxlength="100"
-                            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        {{-- Role Name --}}
+                        <div>
 
-                        <span class="role_name_error text-sm text-red-500"></span>
+                            <label for="role_name" class="mb-2 block text-sm font-medium text-gray-700">
+                                Role Name <span class="text-red-500">*</span>
+                            </label>
+
+                            <input type="text" name="name" id="role_name" maxlength="100"
+                                placeholder="Example: Branch Manager"
+                                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+
+                            <span class="role_name_error text-sm text-red-500"></span>
+
+                        </div>
+
+                        {{-- Permissions --}}
+                        <div>
+
+                            <div class="mb-3 flex items-center justify-between">
+
+                                <h3 class="text-sm font-semibold text-gray-800">
+                                    Assign Permissions
+                                </h3>
+
+                                <button type="button" id="selectAllPermissions"
+                                    class="text-xs font-semibold text-blue-600 hover:underline">
+                                    Select All
+                                </button>
+
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+                                @foreach ($permissions as $module => $modulePermissions)
+                                    <fieldset class="permission-group rounded-lg border border-gray-200 p-3">
+
+                                        <legend class="px-1 text-xs font-bold uppercase tracking-wide text-gray-500">
+                                            {{ \Illuminate\Support\Str::headline($module) }}
+                                        </legend>
+
+                                        <div class="mt-2 space-y-2">
+
+
+
+                                            @foreach ($modulePermissions as $permission)
+                                                <label class="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
+
+                                                    <input type="checkbox" name="permissions[]"
+                                                        value="{{ $permission->name }}"
+                                                        class="permission-checkbox rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+
+                                                    <span>
+                                                        {{ \Illuminate\Support\Str::headline(\Illuminate\Support\Str::after($permission->name, '.')) }}
+                                                    </span>
+
+                                                </label>
+                                            @endforeach
+
+                                        </div>
+
+                                    </fieldset>
+                                @endforeach
+
+                            </div>
+
+                            <span class="permissions_error text-sm text-red-500"></span>
+
+                        </div>
+
                     </div>
 
                     {{-- Modal Footer --}}
@@ -113,13 +183,22 @@
 
                         <button type="submit" id="saveRoleBtn"
                             class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
-                            Save Role
+
+                            <span class="save-text">Save Role</span>
+
+                            <span class="save-loading hidden">
+                                Saving...
+                            </span>
+
                         </button>
 
                     </div>
+
                 </form>
+
             </div>
         </div>
+
 
     </div>
 @endsection
