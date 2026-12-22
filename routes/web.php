@@ -47,6 +47,9 @@ Route::prefix('user')->middleware(['auth'])->controller(UserController::class)->
     function(){
         Route::get('/','getAllUsers')->name('user.all');
         Route::post('/add','addUser')->name('user.add');
+        Route::get('/edit/{id}', 'editUser')->name('user.edit');
+        Route::put('/update/{id}', 'updateUser')->name('user.update');
+        Route::delete('/delete/{id}', 'deleteUser')->name('user.delete');
     }
 );
 
