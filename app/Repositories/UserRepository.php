@@ -12,9 +12,12 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
+use App\Traits\RecordsActivity;
+use Illuminate\Support\Facades\Auth;
 
 class UserRepository implements UserInterface
 {
+    use RecordsActivity;
     public function getAllRoles()
     {
         $roles = Role::where('guard_name', 'web')->get();
@@ -36,67 +39,52 @@ class UserRepository implements UserInterface
     }
 
 
-    public function addUser($request)
+
+    public function addUser($data): User
     {
-        try {
-            // Create user and assign branches and role
-            $user = DB::transaction(function () use ($request) {
+        return DB::transaction(function () use ($data) {
 
-                // Create user
-                $user = User::create([
-                    'name' => $request->name,
-                    'email' => $request->email,
-                    'password' => Hash::make(Str::random(64)),
-                ]);
-
-                // Prepare branch assignments
-                $branches = [];
-
-                foreach ($request->branches as $branchId) {
-
-                    $branches[$branchId] = [
-                        'is_default' => $branchId == $request->default_branch ? 1 : 0,
-                    ];
-                }
-
-                // Assign branches
-                $user->branches()->sync($branches);
-
-                // Assign role
-                $user->assignRole($request->role);
-
-                return $user;
-            });
-
-            // Send password reset email after transaction commits
-            $status = Password::sendResetLink([
-                'email' => $user->email,
+            // Create user
+            $user = User::create([
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'password' => Hash::make(Str::random(64)),
             ]);
 
-            if ($status !== Password::RESET_LINK_SENT) {
+            // Prepare branch assignments
+            $branches = [];
 
-                return response()->json([
-                    'status' => false,
-                    'message' => 'User created successfully, but password setup email could not be sent.',
-                ], 500);
+            foreach ($data['branches'] as $branchId) {
+                $branches[$branchId] = [
+                    'is_default' =>
+                    (int) $branchId === (int) $data['default_branch'],
+                ];
             }
 
-            return response()->json([
-                'status' => true,
-                'message' => 'User created successfully. Password setup email sent!',
-            ], 201);
-        } catch (\Throwable $e) {
+            // Assign branches
+            $user->branches()->sync($branches);
 
-            Log::error('User creation failed', [
-                'error' => $e->getMessage(),
-            ]);
+            // Assign role
+            $user->assignRole($data['role']);
 
-            return response()->json([
-                'status' => false,
-                'message' => 'Something went wrong while creating the user.',
-            ], 500);
-        }
+            // Activity log
+            $this->recordActivity(
+                Auth::user(),
+                'users',
+                'created',
+                "Created user {$user->name}.",
+                [
+                    'user_id' => $user->id,
+                    'role' => $data['role'],
+                    'branches' => $data['branches'],
+                ],
+                $user
+            );
+
+            return $user;
+        });
     }
+
 
 
     public function editUser($id)
@@ -153,6 +141,18 @@ class UserRepository implements UserInterface
             // Update assigned role
             $user->syncRoles($data['role']);
 
+            $actor = Auth::user();
+            $this->recordActivity(
+                $actor,
+                'users',
+                'updated',
+                "Updated user {$user->name}.",
+                [
+                    'user_id' => $user->id,
+                ],
+                $user
+            );
+
             return $user;
         });
     }
@@ -163,6 +163,18 @@ class UserRepository implements UserInterface
         return DB::transaction(function () use ($id) {
 
             $user = User::findOrFail($id);
+
+            $actor = Auth::user();
+            $this->recordActivity(
+                $actor,
+                'users',
+                'deleted',
+                "Deleted user {$user->name}.",
+                [
+                    'user_id' => $user->id,
+                ],
+                $user
+            );
 
             // Remove branch assignments
             $user->branches()->detach();

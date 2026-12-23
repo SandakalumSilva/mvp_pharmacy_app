@@ -25,6 +25,15 @@ class UserRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'unique:users,email'],
+            'role' => ['required', 'exists:roles,name'],
+
+            'branches' => ['required', 'array', 'min:1'],
+            'branches.*' => ['required', 'exists:branches,id'],
+
+            'default_branch' => [
+                'required',
+                'exists:branches,id',
+            ],
         ];
     }
 }

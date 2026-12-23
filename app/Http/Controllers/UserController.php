@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Requests\UserRequest;
 use App\Interfaces\UserInterface;
+use App\Jobs\SendUserPasswordSetupEmail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Password;
 use Yajra\DataTables\Facades\DataTables;
 
 class UserController extends Controller
@@ -77,8 +80,29 @@ class UserController extends Controller
 
     public function addUser(UserRequest $request)
     {
-        $addUser = $this->userRepository->addUser($request->validated());
-        return $addUser;
+        try {
+            $user = $this->userRepository->addUser(
+                $request->validated()
+            );
+
+            SendUserPasswordSetupEmail::dispatch($user);
+
+            return response()->json([
+                'user' => $user,
+                'status' => true,
+                'message' => 'User created successfully. Password setup email sent!'
+            ], 201);
+        } catch (\Throwable $e) {
+
+            Log::error('User creation failed', [
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'status' => false,
+                'message' => 'Something went wrong while creating the user.',
+            ], 500);
+        }
     }
 
     public function editUser($id)
