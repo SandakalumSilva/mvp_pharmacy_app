@@ -17,6 +17,7 @@ final class PermissionSeeder extends Seeder
         'roles' => ['view', 'create', 'update', 'delete'],
         'categories' => ['view', 'create', 'update', 'delete'],
         'products' => ['view', 'create', 'update', 'delete'],
+        'units' => ['view', 'create', 'update', 'delete'],
         'suppliers' => ['view', 'create', 'update', 'delete'],
         'customers' => ['view', 'create', 'update', 'delete'],
         'purchases' => ['view', 'create', 'update', 'delete', 'approve'],

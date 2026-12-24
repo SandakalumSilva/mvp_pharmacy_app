@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#00008B" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>PharmaCare — Pharmacy Management</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -71,8 +72,8 @@
                         </div>
 
                         <div class="hidden text-left sm:block">
-                            <p class="text-xs font-semibold text-slate-800">Admin User</p>
-                            <p class="text-[10px] text-slate-400">Administrator</p>
+                            <p class="text-xs font-semibold text-slate-800">{{Auth::user()->name}}</p>
+                            <p class="text-[10px] text-slate-400">{{ Auth::user()->roles->first()?->name }}</p>
                         </div>
 
                         <span id="dropdownArrow" class="hidden text-xs text-slate-400 transition-transform sm:block">
@@ -84,8 +85,8 @@
                     <div id="profileDropdown"
                         class="absolute right-0 top-full z-50 mt-2 hidden w-52 overflow-hidden rounded-xl border border-slate-100 bg-white shadow-lg">
                         <div class="border-b border-slate-100 px-4 py-3">
-                            <p class="text-sm font-semibold text-slate-800">Admin User</p>
-                            <p class="text-xs text-slate-400">admin@example.com</p>
+                            <p class="text-sm font-semibold text-slate-800">{{Auth::user()->name}}</p>
+                            <p class="text-xs text-slate-400">{{Auth::user()->email}}</p>
                         </div>
 
                         <div class="p-2">

@@ -49,16 +49,16 @@
                  Branch Management
              </a>
              {{-- Medicines & Products Dropdown --}}
-             <details class="group" {{ request()->routeIs('medicine.*', 'category.*') ? 'open' : '' }}>
+             <details class="group" {{ request()->routeIs('medicine.*', 'category.*', 'product.*', 'unit.*') ? 'open' : '' }}>
 
                  <summary
                      class="nav-link flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-2.5 text-sm
-        {{ request()->routeIs('medicine.*', 'category.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+        {{ request()->routeIs('medicine.*', 'category.*', 'product.*', 'unit.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
 
                      <span class="flex items-center gap-3">
                          <span
                              class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
-                {{ request()->routeIs('medicine.*', 'category.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                {{ request()->routeIs('medicine.*', 'category.*', 'product.*', 'unit.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
                              ▤
                          </span>
 
@@ -80,18 +80,51 @@
                      </a>
 
                      {{-- Products --}}
-                     <a href="{{ route('medicine.all') }}"
+                     <a href="{{ route('product.all') }}"
                          class="block rounded-lg px-3 py-2 text-sm
-            {{ request()->routeIs('medicine.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-400 hover:bg-blue-900 hover:text-white' }}">
+            {{ request()->routeIs('product.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-400 hover:bg-blue-900 hover:text-white' }}">
                          Products
                      </a>
 
+                     {{-- Units --}}
+                     {{-- @can('units.view') --}}
+                         <a href="{{ route('unit.all') }}"
+                             class="block rounded-lg px-3 py-2 text-sm
+                {{ request()->routeIs('unit.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-400 hover:bg-blue-900 hover:text-white' }}">
+                             Unit Management
+                         </a>
+                     {{-- @endcan --}}
+
                  </div>
              </details>
-             <a href="#suppliers"
-                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
-                 onclick="setActive(this)"><span
-                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">♧</span>Suppliers</a>
+             @can('customers.view')
+                <a href="{{ route('customer.all') }}"
+                    class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
+    {{ request()->routeIs('customer.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+
+                    <span
+                        class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
+    {{ request()->routeIs('customer.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                        ♙
+                    </span>
+
+                    Customer Management
+                </a>
+            @endcan
+            @can('suppliers.view')
+                 <a href="{{ route('supplier.all') }}"
+                     class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
+     {{ request()->routeIs('supplier.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+
+                     <span
+                         class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
+     {{ request()->routeIs('supplier.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                         ♧
+                     </span>
+
+                     Supplier Management
+                 </a>
+             @endcan
              <a href="#purchases"
                  class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
                  onclick="setActive(this)"><span
@@ -105,10 +138,10 @@
                  onclick="setActive(this)"><span
                      class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">▣</span>POS
                  / Sales</a>
-             <a href="#customers"
+             {{-- <a href="#customers"
                  class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
                  onclick="setActive(this)"><span
-                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">♙</span>Customers</a>
+                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">♙</span>Customers</a> --}}
              <a href="#transfers"
                  class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
                  onclick="setActive(this)"><span
