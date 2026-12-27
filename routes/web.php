@@ -4,8 +4,12 @@ use App\Http\Controllers\BranchController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\ProductBatchController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\PurchaseItemController;
+use App\Http\Controllers\PurchasePaymentController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UnitController;
@@ -13,11 +17,11 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('auth/login');
+})->middleware('guest');
 
 Route::get('/dashboard', function () {
-    return view('webapp.dashboard.dashboard');
+    return view('app/dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -117,6 +121,50 @@ Route::prefix('customer')->middleware(['auth'])->controller(CustomerController::
         Route::put('/update/{id}', 'updateCustomer')->middleware('can:customers.update')->name('customer.update');
         Route::patch('/status/{id}', 'updateCustomerStatus')->middleware('can:customers.update')->name('customer.status');
         Route::delete('/delete/{id}', 'deleteCustomer')->middleware('can:customers.delete')->name('customer.delete');
+    }
+);
+
+Route::prefix('purchase')->middleware(['auth'])->controller(PurchaseController::class)->group(
+    function () {
+        Route::get('/', 'getAllPurchases')->name('purchase.all');
+        Route::post('/add', 'addPurchase')->name('purchase.add');
+        Route::get('/view/{id}', 'viewPurchase')->name('purchase.view');
+        Route::get('/edit/{id}', 'editPurchase')->name('purchase.edit');
+        Route::put('/update/{id}', 'updatePurchase')->name('purchase.update');
+        Route::delete('/delete/{id}', 'deletePurchase')->name('purchase.delete');
+    }
+);
+
+Route::prefix('purchase')->middleware(['auth'])->controller(PurchaseItemController::class)->group(
+    function () {
+        Route::get('/products/search', 'products')->name('purchase.products.search');
+        Route::get('/products/{product}/batches', 'batches')->name('purchase.products.batches');
+        Route::get('/{purchase}/items', 'index')->name('purchase.items.index');
+    }
+);
+
+Route::prefix('purchase/{purchase}/payments')->middleware(['auth'])->controller(PurchasePaymentController::class)->group(
+    function () {
+        Route::get('/', 'index')->name('purchase.payments.index');
+        Route::get('/summary', 'summaryData')->name('purchase.payments.summary');
+        Route::post('/', 'store')->name('purchase.payments.store');
+        Route::get('/{payment}', 'show')->name('purchase.payments.show');
+        Route::get('/{payment}/edit', 'edit')->name('purchase.payments.edit');
+        Route::put('/{payment}', 'update')->name('purchase.payments.update');
+        Route::delete('/{payment}', 'destroy')->name('purchase.payments.destroy');
+    }
+);
+
+Route::prefix('product-batch')->middleware(['auth'])->controller(ProductBatchController::class)->group(
+    function () {
+        Route::get('/', 'getAllBatches')->name('product_batch.all');
+        Route::post('/add', 'addBatch')->name('product_batch.add');
+        Route::get('/view/{id}', 'viewBatch')->name('product_batch.view');
+        Route::get('/edit/{id}', 'editBatch')->name('product_batch.edit');
+        Route::put('/update/{id}', 'updateBatch')->name('product_batch.update');
+        Route::delete('/delete/{id}', 'deleteBatch')->name('product_batch.delete');
+        Route::patch('/status/{id}', 'updateBatchStatus')->name('product_batch.status');
+        Route::get('/products', 'getAvailableProducts')->name('product_batch.products');
     }
 );
 

@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-class ProdutBatch extends Model
-{
-    //
-}
+/**
+ * Backward-compatible alias for the existing typoed class name used by older migrations/code.
+ * The actual table name remains `produt_batches` (see ProductBatch).
+ */
+class ProdutBatch extends ProductBatch {}
