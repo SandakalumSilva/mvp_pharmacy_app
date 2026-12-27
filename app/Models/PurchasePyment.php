@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-class PurchasePyment extends Model
-{
-    //
-}
+/**
+ * Backward-compatible alias for the misspelled model name.
+ * The canonical model is PurchasePayment; the DB table remains `purchase_pyments`.
+ */
+class PurchasePyment extends PurchasePayment {}

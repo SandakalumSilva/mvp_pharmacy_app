@@ -125,10 +125,34 @@
                      Supplier Management
                  </a>
              @endcan
-             <a href="#purchases"
-                 class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
-                 onclick="setActive(this)"><span
-                     class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">⇩</span>Purchases</a>
+             {{-- Purchase Dropdown --}}
+             <details class="group" {{ request()->routeIs('purchase.*', 'product_batch.*') ? 'open' : '' }}>
+                 <summary
+                     class="nav-link flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-2.5 text-sm
+         {{ request()->routeIs('purchase.*', 'product_batch.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-blue-900' }}">
+                     <span class="flex items-center gap-3">
+                         <span
+                             class="nav-icon flex h-8 w-8 items-center justify-center rounded-lg
+                 {{ request()->routeIs('purchase.*', 'product_batch.*') ? 'bg-blue-500 text-white' : 'bg-blue-950 text-slate-300' }}">
+                             P
+                         </span>
+                         Purchase
+                     </span>
+                     <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-open:rotate-180"></i>
+                 </summary>
+                 <div class="ml-7 mt-2 space-y-1 border-l border-blue-800 pl-4">
+                     <a href="{{ route('purchase.all') }}"
+                         class="block rounded-lg px-3 py-2 text-sm
+             {{ request()->routeIs('purchase.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-400 hover:bg-blue-900 hover:text-white' }}">
+                         Purchase
+                     </a>
+                     <a href="{{ route('product_batch.all') }}"
+                         class="block rounded-lg px-3 py-2 text-sm
+             {{ request()->routeIs('product_batch.*') ? 'bg-blue-600 text-white font-semibold' : 'text-slate-400 hover:bg-blue-900 hover:text-white' }}">
+                         Batch Purchase
+                     </a>
+                 </div>
+             </details>
              <a href="#inventory"
                  class="nav-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
                  onclick="setActive(this)"><span

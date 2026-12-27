@@ -18,6 +18,8 @@ export default defineConfig({
                 "resources/js/unit.js",
                 "resources/js/supplier.js",
                 "resources/js/customer.js",
+                "resources/js/purchase.js",
+                "resources/js/product_batch.js",
             ],
             refresh: true,
         }),
